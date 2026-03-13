@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mkazik | mistake</title>
+    <style>
+        /* =============== СТИЛИ =============== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Segoe+UI:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Segoe UI', 'Roboto Mono', 'Courier New', monospace;
+            background: #0b0b0f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(255, 0, 193, 0.03) 0px,
+                    rgba(255, 0, 193, 0.03) 2px,
+                    transparent 2px,
+                    transparent 8px
+                ),
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(135, 255, 164, 0.03) 0px,
+                    rgba(135, 255, 164, 0.03) 2px,
+                    transparent 2px,
+                    transparent 8px
+                );
+            pointer-events: none;
+            z-index: 0;
+            animation: bgGlitch 20s infinite;
+        }
+
+        @keyframes bgGlitch {
+            0%, 100% { opacity: 0.5; }
+            5% { opacity: 0.8; transform: skewX(1deg); }
+            10% { opacity: 0.5; transform: skewX(0deg); }
+            95% { opacity: 0.8; transform: skewX(-1deg); }
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .glass-card {
+            background: rgba(10, 10, 12, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid #ff00c1;
+            border-radius: 40px 8px 40px 8px;
+            padding: 24px 16px;
+            position: relative;
+            box-shadow: 
+                0 0 20px #ff00c1,
+                0 0 40px #ff00c1,
+                0 0 60px rgba(255, 0, 193, 0.3),
+                inset 0 0 20px rgba(255, 255, 0, 0.3);
+            animation: borderPulse 3s infinite;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 2px dashed #ffee00;
+            border-radius: 44px 12px 44px 12px;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: borderDash 10s linear infinite;
+        }
+
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 2px solid #87ffa4;
+            border-radius: 40px 8px 40px 8px;
+            opacity: 0.2;
+            pointer-events: none;
+            filter: blur(4px);
+        }
+
+        .glitch-title {
+            font-size: 42px;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-align: center;
+            letter-spacing: 4px;
+            color: #fff;
+            text-shadow: 
+                4px 0 #ff00c1,
+                -4px 0 #ffee00,
+                0 4px #87ffa4,
+                0 -4px #ff66b2;
+            margin-bottom: 8px;
+            position: relative;
+            animation: titleGlitch 3s infinite;
+            word-break: break-word;
+        }
+
+        @keyframes titleGlitch {
+            0%, 100% { transform: skew(0deg, 0deg) scale(1); }
+            2% { transform: skew(5deg, 2deg) scale(1.02); text-shadow: 6px 0 #ff00c1, -6px 0 #ffee00; }
+            4% { transform: skew(-5deg, -2deg) scale(0.98); text-shadow: -6px 0 #87ffa4, 6px 0 #ff66b2; }
+            6% { transform: skew(0deg, 0deg) scale(1); }
+        }
+
+        .main-slogan {
+            font-size: 18px;
+            text-align: center;
+            color: #fff;
+            font-family: 'Roboto Mono', monospace;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            position: relative;
+            width: 100%;
+            text-shadow: 2px 0 #ff00c1, -2px 0 #ffee00;
+        }
+
+        .sub-slogan {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            text-align: center;
+            margin: 20px 0 10px;
+            letter-spacing: 4px;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .sub-slogan::before,
+        .sub-slogan::after {
+            content: '⚡';
+            margin: 0 8px;
+            color: #ff00c1;
+            animation: spark 1s infinite;
+        }
+
+        @keyframes spark {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .balance-section {
+            background: rgba(0, 0, 0, 0.5);
+            border-left: 4px solid #ff00c1;
+            border-right: 4px solid #ffee00;
+            padding: 16px;
+            margin: 20px 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 20px 4px 20px 4px;
+            animation: balancePulse 2s infinite;
+        }
+
+        @keyframes balancePulse {
+            0%, 100% { border-left-color: #ff00c1; border-right-color: #ffee00; }
+            25% { border-left-color: #ffee00; border-right-color: #87ffa4; }
+            50% { border-left-color: #87ffa4; border-right-color: #ff66b2; }
+            75% { border-left-color: #ff66b2; border-right-color: #ff00c1; }
+        }
+
+        .balance-label {
+            color: #fff;
+            font-size: 16px;
+            text-transform: uppercase;
+            font-family: 'Roboto Mono', monospace;
+            letter-spacing: 2px;
+        }
+
+        .balance-amount {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffee00;
+            text-shadow: 
+                2px 0 #ff00c1,
+                -2px 0 #87ffa4;
+        }
+
+        .games-menu {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .game-btn {
+            background: linear-gradient(135deg, #1a1a1f 0%, #0a0a0c 100%);
+            border: 2px solid;
+            border-image-slice: 1;
+            border-image-source: linear-gradient(45deg, #ff00c1, #ffee00);
+            border-radius: 30px 4px 30px 4px;
+            padding: 16px 8px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .game-btn span {
+            font-size: 32px;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        .game-btn:hover {
+            transform: scale(1.05) rotate(-1deg);
+            border-image-source: linear-gradient(135deg, #ffee00, #ff00c1);
+            box-shadow: 
+                0 0 20px #ff00c1,
+                0 0 40px #ffee00;
+        }
+
+        .game-btn:active {
+            transform: scale(0.95) rotate(1deg);
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 16px 24px;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #ff00c1, #ff66b2);
+            border: none;
+            border-radius: 40px 8px 40px 8px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            20% { transform: translateX(100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .action-btn:hover {
+            transform: scale(1.02) rotate(-0.5deg);
+            background: linear-gradient(135deg, #ffee00, #87ffa4);
+            box-shadow: 
+                0 0 20px #ffee00,
+                0 0 40px #87ffa4;
+        }
+
+        .action-btn:active {
+            transform: scale(0.98) rotate(0.5deg);
+        }
+
+        .action-btn.secondary {
+            background: linear-gradient(135deg, #1a1a1f, #0a0a0c);
+            border: 2px solid #ff00c1;
+        }
+
+        .action-btn.secondary:hover {
+            border-color: #ffee00;
+            background: #0a0a0c;
+        }
+
+        .action-btn:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .result-block {
+            background: #0a0a0c;
+            border: 2px solid #ff00c1;
+            border-right: 4px solid #ffee00;
+            border-left: 4px solid #87ffa4;
+            border-radius: 30px 4px 30px 4px;
+            padding: 20px;
+            margin: 20px 0;
+            position: relative;
+            animation: resultGlitch 5s infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .result-block.explode {
+            animation: explode 0.5s ease-out;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(1); filter: brightness(1); }
+            20% { transform: scale(1.2); filter: brightness(2); background: #ff00c1; }
+            40% { transform: scale(1.1); filter: brightness(1.5); }
+            60% { transform: scale(1.15); filter: brightness(2); background: #ffee00; }
+            100% { transform: scale(1); filter: brightness(1); }
+        }
+
+        .result-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+            text-align: center;
+            font-family: 'Roboto Mono', monospace;
+            text-transform: uppercase;
+            word-break: break-word;
+        }
+
+        .bet-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .bet-btn {
+            background: #0a0a0c;
+            border: 2px solid #ff00c1;
+            border-radius: 20px 4px 20px 4px;
+            color: #fff;
+            font-size: 24px;
+            font-weight: bold;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .bet-btn:hover {
+            border-color: #ffee00;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #ff00c1;
+        }
+
+        .bet-btn:active {
+            transform: scale(0.9);
+        }
+
+        .bet-input {
+            flex: 1;
+            padding: 12px;
+            font-size: 20px;
+            text-align: center;
+            background: #0a0a0c;
+            border: 2px solid #ff00c1;
+            border-radius: 30px 4px 30px 4px;
+            color: #fff;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .cups-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .cup {
+            width: 90px;
+            height: 110px;
+            background: #0a0a0c;
+            border: 2px solid #ff00c1;
+            border-radius: 30px 4px 30px 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cup.selected {
+            border-color: #ffee00;
+            box-shadow: 0 0 20px #ffee00, inset 0 0 20px rgba(255, 255, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        .mines-field {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 30px 0;
+            justify-items: center;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            width: 100%;
+            max-width: 90px;
+            background: #0a0a0c;
+            border: 2px solid #ff00c1;
+            border-radius: 20px 4px 20px 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cell:hover {
+            border-color: #ffee00;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #ff00c1;
+        }
+
+        .cell.opened {
+            background: rgba(135, 255, 164, 0.2);
+            border-color: #87ffa4;
+        }
+
+        .cell.explode {
+            animation: cellExplode 0.5s ease-out;
+        }
+
+        @keyframes cellExplode {
+            0% { transform: scale(1); background: #ff00c1; }
+            50% { transform: scale(1.3); background: #ffee00; }
+            100% { transform: scale(1); background: #ff00c1; }
+        }
+
+        .crash-graph {
+            width: 100%;
+            height: 200px;
+            background: #0a0a0c;
+            border: 2px solid #ff00c1;
+            border-radius: 30px 4px 30px 4px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .crash-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(90deg, #87ffa4, #ffee00, #ff00c1);
+            border-radius: 0 0 30px 4px;
+            transition: height 0.05s;
+            box-shadow: 0 0 20px #ffee00;
+        }
+
+        .multiplier {
+            font-size: 48px;
+            font-weight: bold;
+            text-align: center;
+            color: #fff;
+            text-shadow: 
+                4px 0 #ff00c1,
+                -4px 0 #ffee00;
+            margin: 20px 0;
+            animation: multiplierPulse 1s infinite;
+        }
+
+        @keyframes multiplierPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); text-shadow: 6px 0 #ff00c1, -6px 0 #ffee00; }
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .card {
+            width: 60px;
+            height: 80px;
+            background: #fff;
+            border: 2px solid #ff00c1;
+            border-radius: 12px 2px 12px 2px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #000;
+            box-shadow: 0 0 15px #ff00c1;
+        }
+
+        .card.hidden {
+            background: #0a0a0c;
+            color: #fff;
+            font-size: 36px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 12px;
+            background: #0a0a0c;
+            border: 2px solid #ff00c1;
+            border-radius: 30px 4px 30px 4px;
+            color: #fff;
+            font-size: 16px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            border-color: #ffee00;
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #ff00c1;
+        }
+
+        .copied-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff00c1;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px 2px 20px 2px;
+            font-size: 14px;
+            text-transform: uppercase;
+            z-index: 1000;
+            animation: toastFade 2s forwards;
+        }
+
+        @keyframes toastFade {
+            0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .bomb-selector {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 480px) {
+            .games-menu {
+                gap: 8px;
+            }
+            
+            .game-btn {
+                padding: 12px 4px;
+                font-size: 14px;
+            }
+            
+            .game-btn span {
+                font-size: 24px;
+            }
+            
+            .cup {
+                width: 70px;
+                height: 90px;
+                font-size: 36px;
+            }
+            
+            .cell {
+                max-width: 70px;
+                font-size: 28px;
+            }
+        }
+
+        /* Простое текстовое колесо */
+        .wheel-display {
+            text-align: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #0a0a0c;
+            border: 2px solid #ff00c1;
+            border-radius: 30px 4px 30px 4px;
+        }
+
+        .wheel-sectors {
+            font-size: 18px;
+            color: #fff;
+            font-family: 'Roboto Mono', monospace;
+            margin-bottom: 10px;
+        }
+
+        .wheel-sectors span {
+            display: inline-block;
+            margin: 0 5px;
+            color: #ff00c1;
+        }
+
+        .wheel-emoji {
+            font-size: 72px;
+            animation: none;
+        }
+
+        .wheel-description {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ГЛАВНАЯ СТРАНИЦА -->
+        <div id="page-main" class="page active">
+            <div class="glass-card">
+                <h1 class="glitch-title">Mkazik</h1>
+                <div class="main-slogan">MK | mistake</div>
+                <div class="balance-section">
+                    <span class="balance-label">БАЛАНС:</span>
+                    <span class="balance-amount" id="main-balance">0</span>
+                </div>
+
+                <div class="games-menu">
+                    <div class="game-btn" onclick="showPage('cups')">
+                        <span>🥤</span>
+                        CUPS
+                    </div>
+                    <div class="game-btn" onclick="showPage('miner')">
+                        <span>💣</span>
+                        MINER
+                    </div>
+                    <div class="game-btn" onclick="showPage('crash')">
+                        <span>📈</span>
+                        CRASH
+                    </div>
+                    <div class="game-btn" onclick="showPage('blackjack')">
+                        <span>🃏</span>
+                        BJ
+                    </div>
+                    <div class="game-btn" onclick="showPage('wheel')">
+                        <span>🎡</span>
+                        WHEEL
+                    </div>
+                    <div class="game-btn" onclick="showPage('profile')">
+                        <span>👤</span>
+                        PROFILE
+                    </div>
+                </div>
+
+                <div class="sub-slogan">// MISTAKE //</div>
+                <button class="nav-btn" onclick="syncBalance()" style="margin-top: 10px;">🔄 СИНХРОНИЗАЦИЯ</button>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА ПРОФИЛЯ -->
+        <div id="page-profile" class="page">
+            <div class="glass-card">
+                <button class="nav-btn" onclick="showPage('main')">‹ BACK</button>
+                
+                <h2 class="glitch-title" style="font-size: 32px;">PROFILE</h2>
+                
+                <div class="balance-section" style="flex-direction: column; gap: 12px;">
+                    <div style="width: 100%; display: flex; justify-content: space-between;">
+                        <span class="balance-label">ID:</span>
+                        <span class="balance-amount" id="profile-id">загрузка...</span>
+                    </div>
+                    <div style="width: 100%; display: flex; justify-content: space-between;">
+                        <span class="balance-label">USER:</span>
+                        <span class="balance-amount" id="profile-username">@загрузка...</span>
+                    </div>
+                    <div style="width: 100%; display: flex; justify-content: space-between;">
+                        <span class="balance-label">BALANCE:</span>
+                        <span class="balance-amount" id="profile-balance">0</span>
+                    </div>
+                    <div style="width: 100%; display: flex; justify-content: space-between;">
+                        <span class="balance-label">CARD:</span>
+                        <span class="balance-amount" id="profile-card">****</span>
+                    </div>
+                </div>
+
+                <div class="result-block" ondblclick="copyToClipboard('ID: ' + document.getElementById('profile-id').textContent)">
+                    <div class="result-text" id="profile-achievements">Достижения: загрузка...</div>
+                </div>
+
+                <div class="sub-slogan">// GLITCH //</div>
+                <button class="nav-btn" onclick="loadUserData()" style="margin-top: 10px;">🔄 ОБНОВИТЬ</button>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА НАПЁРСТКИ -->
+        <div id="page-cups" class="page">
+            <div class="glass-card">
+                <button class="nav-btn" onclick="showPage('main')">‹ BACK</button>
+                
+                <h2 class="glitch-title" style="font-size: 32px;">CUPS</h2>
+
+                <div class="balance-section">
+                    <span class="balance-label">BET:</span>
+                    <span class="balance-amount" id="cups-bet-display">100</span>
+                </div>
+
+                <div class="bet-controls">
+                    <button class="bet-btn" onclick="changeBetCups(-50)">-50</button>
+                    <input type="number" id="cups-bet" class="bet-input" value="100" min="10" step="10">
+                    <button class="bet-btn" onclick="changeBetCups(50)">+50</button>
+                </div>
+
+                <div class="cups-container">
+                    <div class="cup" onclick="selectCup(0)">🥤</div>
+                    <div class="cup" onclick="selectCup(1)">🥤</div>
+                    <div class="cup" onclick="selectCup(2)">🥤</div>
+                </div>
+
+                <button class="action-btn" onclick="playCups()">🎯 PLAY</button>
+
+                <div class="result-block" id="cups-result">
+                    <div class="result-text">ВЫБЕРИ СТАКАН</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА МИНЁР -->
+        <div id="page-miner" class="page">
+            <div class="glass-card">
+                <button class="nav-btn" onclick="showPage('main')">‹ BACK</button>
+                
+                <h2 class="glitch-title" style="font-size: 32px;">MINER</h2>
+
+                <div class="bomb-selector">
+                    <button class="bet-btn" onclick="setBombs(1)">1💣</button>
+                    <button class="bet-btn" onclick="setBombs(3)">3💣</button>
+                    <button class="bet-btn" onclick="setBombs(5)">5💣</button>
+                </div>
+
+                <div class="bet-controls">
+                    <button class="bet-btn" onclick="changeBetMiner(-50)">-50</button>
+                    <input type="number" id="miner-bet" class="bet-input" value="100" min="10" step="10">
+                    <button class="bet-btn" onclick="changeBetMiner(50)">+50</button>
+                </div>
+
+                <div class="mines-field" id="miner-field"></div>
+
+                <div style="display: flex; gap: 8px;">
+                    <button class="action-btn" onclick="startMiner()">💣 START</button>
+                    <button class="action-btn secondary" id="cashout-miner-btn" onclick="cashoutMiner()" disabled>💰 CASHOUT</button>
+                </div>
+
+                <div class="result-block" id="miner-info">
+                    <div class="result-text">МНОЖИТЕЛЬ: x1.0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА CRASH -->
+        <div id="page-crash" class="page">
+            <div class="glass-card">
+                <button class="nav-btn" onclick="showPage('main')">‹ BACK</button>
+                
+                <h2 class="glitch-title" style="font-size: 32px;">CRASH</h2>
+
+                <div class="bet-controls">
+                    <button class="bet-btn" onclick="changeBetCrash(-50)">-50</button>
+                    <input type="number" id="crash-bet" class="bet-input" value="100" min="10" step="10">
+                    <button class="bet-btn" onclick="changeBetCrash(50)">+50</button>
+                </div>
+
+                <div class="crash-graph" id="crash-graph">
+                    <div class="crash-line" id="crash-line" style="height: 10%;"></div>
+                </div>
+
+                <div class="multiplier" id="multiplier">1.00x</div>
+
+                <div style="display: flex; gap: 8px;">
+                    <button class="action-btn" onclick="startCrash()">📈 START</button>
+                    <button class="action-btn secondary" onclick="cashoutCrash()">💰 CASHOUT</button>
+                </div>
+
+                <div class="result-block" id="crash-result">
+                    <div class="result-text">ГОТОВО</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА БЛЭКДЖЕК -->
+        <div id="page-blackjack" class="page">
+            <div class="glass-card">
+                <button class="nav-btn" onclick="showPage('main')">‹ BACK</button>
+                
+                <h2 class="glitch-title" style="font-size: 32px;">BLACKJACK</h2>
+
+                <div class="bet-controls">
+                    <button class="bet-btn" onclick="changeBetBlackjack(-50)">-50</button>
+                    <input type="number" id="blackjack-bet" class="bet-input" value="100" min="10" step="10">
+                    <button class="bet-btn" onclick="changeBetBlackjack(50)">+50</button>
+                </div>
+
+                <div style="margin: 20px 0;">
+                    <div class="balance-label" style="margin-bottom: 10px;">ДИЛЕР:</div>
+                    <div class="cards-container" id="dealer-cards"></div>
+                    <div class="balance-label" style="text-align: center; margin-top: 5px;" id="dealer-score">0</div>
+                </div>
+
+                <div style="margin: 20px 0;">
+                    <div class="balance-label" style="margin-bottom: 10px;">ИГРОК:</div>
+                    <div class="cards-container" id="player-cards"></div>
+                    <div class="balance-label" style="text-align: center; margin-top: 5px;" id="player-score">0</div>
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <button class="action-btn" onclick="startBlackjack()" id="bj-start-btn">🃏 РАЗДАТЬ</button>
+                    <button class="action-btn" onclick="hitBlackjack()" id="bj-hit-btn" disabled>🎯 ЕЩЁ</button>
+                    <button class="action-btn secondary" onclick="standBlackjack()" id="bj-stand-btn" disabled>⏹️ ХВАТИТ</button>
+                </div>
+
+                <div class="result-block" id="blackjack-result">
+                    <div class="result-text">СДЕЛАЙ СТАВКУ</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СТРАНИЦА КОЛЕСО ФОРТУНЫ -->
+        <div id="page-wheel" class="page">
+            <div class="glass-card">
+                <button class="nav-btn" onclick="showPage('main')">‹ BACK</button>
+                
+                <h2 class="glitch-title" style="font-size: 32px;">FORTUNE WHEEL</h2>
+
+                <div class="bet-controls">
+                    <button class="bet-btn" onclick="changeBetWheel(-50)">-50</button>
+                    <input type="number" id="wheel-bet" class="bet-input" value="100" min="10" step="10">
+                    <button class="bet-btn" onclick="changeBetWheel(50)">+50</button>
+                </div>
+
+                <div class="wheel-display">
+                    <div class="wheel-sectors">
+                        <span>💀 50%</span> | 
+                        <span>🟢 20%</span> | 
+                        <span>🔵 10%</span> | 
+                        <span>🟣 4%</span> | 
+                        <span>🟡 2%</span> | 
+                        <span>🔴 2%</span> | 
+                        <span>💎 2%</span>
+                    </div>
+                    <div class="wheel-emoji" id="wheel-icon">🎡</div>
+                    <div class="wheel-description">x1 x2 x3 x5 x10 x100</div>
+                </div>
+
+                <button class="action-btn" onclick="spinWheel()" id="spin-btn">🎡 КРУТИТЬ</button>
+
+                <div class="result-block" id="wheel-result">
+                    <div class="result-text">КРУТИ НА УДАЧУ</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- УВЕДОМЛЕНИЕ О КОПИРОВАНИИ -->
+        <div id="copy-toast" class="copied-toast" style="display: none;">СКОПИРОВАНО!</div>
+    </div>
+
+    <script>
+        // =============== ИНИЦИАЛИЗАЦИЯ TELEGRAM ===============
+        const tg = window.Telegram?.WebApp;
+        if (tg) {
+            tg.expand();
+            tg.ready();
+            console.log('Telegram WebApp initialized');
+        }
+
+        // =============== ДАННЫЕ ПОЛЬЗОВАТЕЛЯ ===============
+        let userData = {
+            id: tg?.initDataUnsafe?.user?.id || 0,
+            username: tg?.initDataUnsafe?.user?.username || 'player',
+            balance: 0,
+            card: '****',
+            achievements: []
+        };
+
+        // =============== ЗАГРУЗКА ДАННЫХ ИЗ БОТА ===============
+        function loadUserData() {
+            console.log('Запрос данных пользователя...');
+            if (tg) {
+                tg.sendData(JSON.stringify({
+                    action: 'get_user_data'
+                }));
+                showToast('ЗАПРОС ОТПРАВЛЕН');
+            }
+        }
+
+        // =============== СИНХРОНИЗАЦИЯ БАЛАНСА ===============
+        function syncBalance() {
+            console.log('Синхронизация баланса...');
+            if (tg) {
+                tg.sendData(JSON.stringify({
+                    action: 'update_balance'
+                }));
+                showToast('СИНХРОНИЗАЦИЯ...');
+            }
+        }
+
+        // =============== ОБНОВЛЕНИЕ БАЛАНСА ИЗ БОТА ===============
+        function updateUserDataFromBot(data) {
+            if (data.balance !== undefined) {
+                userData.balance = data.balance;
+            }
+            if (data.achievements) {
+                userData.achievements = data.achievements;
+            }
+            if (data.stats) {
+                // можно сохранить статистику
+            }
+            updateBalance();
+            updateProfileData();
+            showToast('✅ ДАННЫЕ ОБНОВЛЕНЫ');
+        }
+
+        // =============== ФУНКЦИЯ КОПИРОВАНИЯ ===============
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('СКОПИРОВАНО!');
+            });
+        }
+
+        function showToast(text) {
+            const toast = document.getElementById('copy-toast');
+            toast.textContent = text;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 2000);
+        }
+
+        // =============== НАВИГАЦИЯ ===============
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(`page-${pageId}`).classList.add('active');
+            
+            if (pageId === 'profile') {
+                updateProfileData();
+            } else if (pageId === 'main') {
+                updateBalance();
+            }
+        }
+
+        // =============== ОБНОВЛЕНИЕ ПРОФИЛЯ ===============
+        function updateProfileData() {
+            document.getElementById('profile-id').textContent = userData.id || 'загрузка...';
+            document.getElementById('profile-username').textContent = '@' + (userData.username || 'загрузка...');
+            document.getElementById('profile-balance').textContent = userData.balance;
+            document.getElementById('profile-card').textContent = userData.card || '****';
+            
+            let achText = 'Достижения: ';
+            if (userData.achievements && userData.achievements.length > 0) {
+                achText += userData.achievements.join(' ');
+            } else {
+                achText += 'нет';
+            }
+            document.getElementById('profile-achievements').textContent = achText;
+        }
+
+        // =============== ОБНОВЛЕНИЕ БАЛАНСА ===============
+        function updateBalance() {
+            document.getElementById('main-balance').textContent = userData.balance;
+            document.getElementById('profile-balance').textContent = userData.balance;
+        }
+
+        // =============== ИГРА НАПЁРСТКИ ===============
+        let cupsBet = 100;
+        let selectedCup = -1;
+
+        function changeBetCups(amount) {
+            cupsBet += amount;
+            if (cupsBet < 10) cupsBet = 10;
+            document.getElementById('cups-bet').value = cupsBet;
+            document.getElementById('cups-bet-display').textContent = cupsBet;
+        }
+
+        function selectCup(index) {
+            document.querySelectorAll('#page-cups .cup').forEach(cup => {
+                cup.classList.remove('selected');
+            });
+            document.querySelectorAll('#page-cups .cup')[index].classList.add('selected');
+            selectedCup = index;
+        }
+
+        function playCups() {
+            if (selectedCup === -1) {
+                document.getElementById('cups-result').innerHTML = '<div class="result-text">❌ ВЫБЕРИ СТАКАН</div>';
+                return;
+            }
+
+            cupsBet = parseInt(document.getElementById('cups-bet').value);
+            
+            if (cupsBet > userData.balance) {
+                document.getElementById('cups-result').innerHTML = '<div class="result-text">❌ НЕДОСТАТОЧНО СРЕДСТВ</div>';
+                return;
+            }
+
+            userData.balance -= cupsBet;
+            updateBalance();
+
+            const correct = Math.floor(Math.random() * 3);
+            
+            if (selectedCup === correct) {
+                const win = Math.floor(cupsBet * 1.5);
+                userData.balance += win;
+                document.getElementById('cups-result').innerHTML = `<div class="result-text">🎉 ПОБЕДА +${win}</div>`;
+                
+                if (tg) {
+                    tg.sendData(JSON.stringify({
+                        game: 'cups',
+                        action: 'win',
+                        bet: cupsBet,
+                        win: win
+                    }));
+                }
+            } else {
+                document.getElementById('cups-result').innerHTML = `<div class="result-text">💀 ПРОИГРЫШ -${cupsBet}</div>`;
+                
+                if (tg) {
+                    tg.sendData(JSON.stringify({
+                        game: 'cups',
+                        action: 'lose',
+                        bet: cupsBet
+                    }));
+                }
+            }
+
+            updateBalance();
+            selectedCup = -1;
+            document.querySelectorAll('#page-cups .cup').forEach(cup => {
+                cup.classList.remove('selected');
+            });
+        }
+
+        // =============== ИГРА МИНЁР ===============
+        let minerBet = 100;
+        let bombsCount = 3;
+        let minerGame = null;
+
+        function changeBetMiner(amount) {
+            minerBet += amount;
+            if (minerBet < 10) minerBet = 10;
+            document.getElementById('miner-bet').value = minerBet;
+        }
+
+        function setBombs(count) {
+            bombsCount = count;
+        }
+
+        function createMinerField() {
+            const field = document.getElementById('miner-field');
+            field.innerHTML = '';
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.textContent = '⬜';
+                cell.onclick = () => openCell(i);
+                field.appendChild(cell);
+            }
+        }
+
+        function calculateMinerMultiplier(openedCount) {
+            let base = 1.0;
+            if (bombsCount === 1) base = 1.05;
+            else if (bombsCount === 3) base = 1.15;
+            else if (bombsCount === 5) base = 1.25;
+            return base + (openedCount - 1) * 0.05;
+        }
+
+        function startMiner() {
+            minerBet = parseInt(document.getElementById('miner-bet').value);
+            
+            if (minerBet > userData.balance) {
+                document.getElementById('miner-info').innerHTML = '<div class="result-text">❌ НЕДОСТАТОЧНО СРЕДСТВ</div>';
+                return;
+            }
+
+            userData.balance -= minerBet;
+            updateBalance();
+
+            const bombs = [];
+            while (bombs.length < bombsCount) {
+                const pos = Math.floor(Math.random() * 9);
+                if (!bombs.includes(pos)) bombs.push(pos);
+            }
+
+            minerGame = {
+                bombs: bombs,
+                opened: [],
+                bet: minerBet,
+                active: true,
+                firstMove: false
+            };
+
+            createMinerField();
+            document.getElementById('miner-info').innerHTML = '<div class="result-text">МНОЖИТЕЛЬ: x1.0</div>';
+            document.getElementById('cashout-miner-btn').disabled = true;
+        }
+
+        function openCell(index) {
+            if (!minerGame || !minerGame.active) return;
+            if (minerGame.opened.includes(index)) return;
+
+            if (minerGame.bombs.includes(index)) {
+                minerGame.active = false;
+                document.getElementById('miner-info').innerHTML = `<div class="result-text">💥 БУМ! ПРОИГРЫШ -${minerGame.bet}</div>`;
+                
+                const cell = document.querySelectorAll('#miner-field .cell')[index];
+                cell.classList.add('explode');
+                cell.textContent = '💥';
+                document.querySelector('.result-block').classList.add('explode');
+                setTimeout(() => {
+                    cell.classList.remove('explode');
+                    document.querySelector('.result-block').classList.remove('explode');
+                }, 500);
+                
+                updateBalance();
+                
+                if (tg) {
+                    tg.sendData(JSON.stringify({
+                        game: 'miner',
+                        action: 'lose',
+                        bet: minerGame.bet
+                    }));
+                }
+            } else {
+                minerGame.opened.push(index);
+                const cells = document.querySelectorAll('#miner-field .cell');
+                cells[index].textContent = '✅';
+                cells[index].classList.add('opened');
+
+                if (!minerGame.firstMove) {
+                    minerGame.firstMove = true;
+                    document.getElementById('cashout-miner-btn').disabled = false;
+                }
+
+                const multiplier = calculateMinerMultiplier(minerGame.opened.length);
+                document.getElementById('miner-info').innerHTML = `<div class="result-text">МНОЖИТЕЛЬ: x${multiplier.toFixed(2)}</div>`;
+
+                if (minerGame.opened.length === 9 - bombsCount) {
+                    const win = Math.floor(minerGame.bet * multiplier);
+                    userData.balance += win;
+                    minerGame.active = false;
+                    document.getElementById('miner-info').innerHTML = `<div class="result-text">🎉 ПОБЕДА +${win}</div>`;
+                    updateBalance();
+                    document.getElementById('cashout-miner-btn').disabled = true;
+                    
+                    if (tg) {
+                        tg.sendData(JSON.stringify({
+                            game: 'miner',
+                            action: 'win',
+                            bet: minerGame.bet,
+                            win: win,
+                            multiplier: multiplier
+                        }));
+                    }
+                }
+            }
+        }
+
+        function cashoutMiner() {
+            if (!minerGame || !minerGame.active) return;
+
+            const multiplier = calculateMinerMultiplier(minerGame.opened.length);
+            const win = Math.floor(minerGame.bet * multiplier);
+            
+            userData.balance += win;
+            minerGame.active = false;
+            
+            document.getElementById('miner-info').innerHTML = `<div class="result-text">💰 ЗАБРАЛ +${win}</div>`;
+            updateBalance();
+            document.getElementById('cashout-miner-btn').disabled = true;
+            
+            if (tg) {
+                tg.sendData(JSON.stringify({
+                    game: 'miner',
+                    action: 'cashout',
+                    bet: minerGame.bet,
+                    win: win,
+                    multiplier: multiplier
+                }));
+            }
+        }
+
+        // =============== ИГРА CRASH ===============
+        let crashBet = 100;
+        let crashGame = null;
+
+        function changeBetCrash(amount) {
+            crashBet += amount;
+            if (crashBet < 10) crashBet = 10;
+            document.getElementById('crash-bet').value = crashBet;
+        }
+
+        function startCrash() {
+            crashBet = parseInt(document.getElementById('crash-bet').value);
+            
+            if (crashBet > userData.balance) {
+                document.getElementById('crash-result').innerHTML = '<div class="result-text">❌ НЕДОСТАТОЧНО СРЕДСТВ</div>';
+                return;
+            }
+
+            userData.balance -= crashBet;
+            updateBalance();
+
+            const crashPoint = 1.0 + Math.random() * 0.5;
+            
+            crashGame = {
+                multiplier: 1.0,
+                active: true,
+                bet: crashBet,
+                crashPoint: crashPoint
+            };
+
+            document.getElementById('crash-result').innerHTML = '<div class="result-text">📈 ИГРА...</div>';
+            
+            const interval = setInterval(() => {
+                if (!crashGame || !crashGame.active) {
+                    clearInterval(interval);
+                    return;
+                }
+
+                crashGame.multiplier += 0.01;
+                document.getElementById('multiplier').textContent = crashGame.multiplier.toFixed(2) + 'x';
+                
+                const height = Math.min(90, (crashGame.multiplier / 2) * 90);
+                document.getElementById('crash-line').style.height = height + '%';
+
+                if (crashGame.multiplier >= crashGame.crashPoint) {
+                    clearInterval(interval);
+                    document.getElementById('crash-result').innerHTML = `<div class="result-text">💥 КРАШ -${crashGame.bet}</div>`;
+                    crashGame.active = false;
+                    
+                    document.querySelector('.crash-graph').classList.add('explode');
+                    setTimeout(() => {
+                        document.querySelector('.crash-graph').classList.remove('explode');
+                    }, 500);
+                    
+                    if (tg) {
+                        tg.sendData(JSON.stringify({
+                            game: 'crash',
+                            action: 'lose',
+                            bet: crashGame.bet
+                        }));
+                    }
+                }
+            }, 50);
+        }
+
+        function cashoutCrash() {
+            if (!crashGame || !crashGame.active) return;
+
+            const win = Math.floor(crashGame.bet * crashGame.multiplier);
+            userData.balance += win;
+            crashGame.active = false;
+            
+            document.getElementById('crash-result').innerHTML = `<div class="result-text">💰 ЗАБРАЛ +${win}</div>`;
+            document.getElementById('multiplier').textContent = '1.00x';
+            updateBalance();
+            
+            if (tg) {
+                tg.sendData(JSON.stringify({
+                    game: 'crash',
+                    action: 'cashout',
+                    bet: crashGame.bet,
+                    win: win,
+                    multiplier: crashGame.multiplier
+                }));
+            }
+        }
+
+        // =============== ИГРА БЛЭКДЖЕК ===============
+        let blackjackBet = 100;
+        let blackjackGame = null;
+
+        function changeBetBlackjack(amount) {
+            blackjackBet += amount;
+            if (blackjackBet < 10) blackjackBet = 10;
+            document.getElementById('blackjack-bet').value = blackjackBet;
+        }
+
+        function calculateHandValue(cards) {
+            let value = 0;
+            let aces = 0;
+            
+            for (let card of cards) {
+                let val = card.slice(0, -1);
+                if (['J', 'Q', 'K'].includes(val)) {
+                    value += 10;
+                } else if (val === 'A') {
+                    value += 11;
+                    aces++;
+                } else {
+                    value += parseInt(val);
+                }
+            }
+            
+            while (value > 21 && aces > 0) {
+                value -= 10;
+                aces--;
+            }
+            
+            return value;
+        }
+
+        function renderCard(card, hidden = false) {
+            if (hidden) {
+                return '<div class="card hidden">?</div>';
+            }
+            return `<div class="card">${card}</div>`;
+        }
+
+        function startBlackjack() {
+            blackjackBet = parseInt(document.getElementById('blackjack-bet').value);
+            
+            if (blackjackBet > userData.balance) {
+                document.getElementById('blackjack-result').innerHTML = '<div class="result-text">❌ НЕДОСТАТОЧНО СРЕДСТВ</div>';
+                return;
+            }
+
+            userData.balance -= blackjackBet;
+            updateBalance();
+
+            const suits = ['♠', '♥', '♦', '♣'];
+            const values = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+            let deck = [];
+            for (let suit of suits) {
+                for (let value of values) {
+                    deck.push(value + suit);
+                }
+            }
+            
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+
+            const playerCards = [deck.pop(), deck.pop()];
+            const dealerCards = [deck.pop(), deck.pop()];
+
+            blackjackGame = {
+                deck: deck,
+                playerCards: playerCards,
+                dealerCards: dealerCards,
+                playerValue: calculateHandValue(playerCards),
+                dealerValue: calculateHandValue(dealerCards),
+                playerStood: false,
+                active: true
+            };
+
+            const playerDiv = document.getElementById('player-cards');
+            const dealerDiv = document.getElementById('dealer-cards');
+            
+            playerDiv.innerHTML = playerCards.map(c => renderCard(c)).join('');
+            dealerDiv.innerHTML = dealerCards.map((c, i) => i === 0 ? renderCard(c) : renderCard(null, true)).join('');
+            
+            document.getElementById('player-score').textContent = blackjackGame.playerValue;
+            document.getElementById('dealer-score').textContent = calculateHandValue([dealerCards[0]]);
+
+            document.getElementById('bj-start-btn').disabled = true;
+            document.getElementById('bj-hit-btn').disabled = false;
+            document.getElementById('bj-stand-btn').disabled = false;
+
+            if (blackjackGame.playerValue === 21) {
+                if (blackjackGame.dealerValue === 21) {
+                    userData.balance += blackjackBet;
+                    document.getElementById('blackjack-result').innerHTML = '<div class="result-text">🤝 НИЧЬЯ</div>';
+                } else {
+                    const win = Math.floor(blackjackBet * 1.5);
+                    userData.balance += blackjackBet + win;
+                    document.getElementById('blackjack-result').innerHTML = `<div class="result-text">🎉 БЛЭКДЖЕК +${win}</div>`;
+                }
+                endBlackjack();
+            }
+        }
+
+        function hitBlackjack() {
+            if (!blackjackGame || !blackjackGame.active) return;
+
+            const newCard = blackjackGame.deck.pop();
+            blackjackGame.playerCards.push(newCard);
+            blackjackGame.playerValue = calculateHandValue(blackjackGame.playerCards);
+
+            document.getElementById('player-cards').innerHTML = blackjackGame.playerCards.map(c => renderCard(c)).join('');
+            document.getElementById('player-score').textContent = blackjackGame.playerValue;
+
+            if (blackjackGame.playerValue > 21) {
+                document.getElementById('blackjack-result').innerHTML = `<div class="result-text">💥 ПЕРЕБОР -${blackjackBet}</div>`;
+                endBlackjack();
+            } else if (blackjackGame.playerValue === 21) {
+                standBlackjack();
+            }
+        }
+
+        function standBlackjack() {
+            if (!blackjackGame || !blackjackGame.active) return;
+
+            blackjackGame.playerStood = true;
+
+            while (blackjackGame.dealerValue < 17) {
+                const newCard = blackjackGame.deck.pop();
+                blackjackGame.dealerCards.push(newCard);
+                blackjackGame.dealerValue = calculateHandValue(blackjackGame.dealerCards);
+            }
+
+            document.getElementById('dealer-cards').innerHTML = blackjackGame.dealerCards.map(c => renderCard(c)).join('');
+            document.getElementById('dealer-score').textContent = blackjackGame.dealerValue;
+
+            let result = '';
+            let win = 0;
+
+            if (blackjackGame.dealerValue > 21) {
+                win = blackjackBet;
+                userData.balance += blackjackBet * 2;
+                result = `🎉 ДИЛЕР ПЕРЕБРАЛ +${blackjackBet}`;
+            } else if (blackjackGame.dealerValue > blackjackGame.playerValue) {
+                result = `😢 ПРОИГРЫШ -${blackjackBet}`;
+            } else if (blackjackGame.dealerValue < blackjackGame.playerValue) {
+                win = blackjackBet;
+                userData.balance += blackjackBet * 2;
+                result = `🎉 ПОБЕДА +${blackjackBet}`;
+            } else {
+                userData.balance += blackjackBet;
+                result = '🤝 НИЧЬЯ';
+            }
+
+            document.getElementById('blackjack-result').innerHTML = `<div class="result-text">${result}</div>`;
+            endBlackjack();
+
+            if (tg) {
+                tg.sendData(JSON.stringify({
+                    game: 'blackjack',
+                    action: win > 0 ? 'win' : 'lose',
+                    bet: blackjackBet,
+                    win: win,
+                    playerValue: blackjackGame.playerValue,
+                    dealerValue: blackjackGame.dealerValue
+                }));
+            }
+        }
+
+        function endBlackjack() {
+            blackjackGame.active = false;
+            document.getElementById('bj-start-btn').disabled = false;
+            document.getElementById('bj-hit-btn').disabled = true;
+            document.getElementById('bj-stand-btn').disabled = true;
+            updateBalance();
+        }
+
+        // =============== КОЛЕСО ФОРТУНЫ ===============
+        let wheelBet = 100;
+
+        function changeBetWheel(amount) {
+            wheelBet += amount;
+            if (wheelBet < 10) wheelBet = 10;
+            document.getElementById('wheel-bet').value = wheelBet;
+        }
+
+        function spinWheel() {
+            wheelBet = parseInt(document.getElementById('wheel-bet').value);
+            
+            if (wheelBet > userData.balance) {
+                document.getElementById('wheel-result').innerHTML = '<div class="result-text">❌ НЕДОСТАТОЧНО СРЕДСТВ</div>';
+                return;
+            }
+
+            userData.balance -= wheelBet;
+            updateBalance();
+            document.getElementById('spin-btn').disabled = true;
+
+            const rand = Math.random() * 100;
+            let result = 0;
+            
+            if (rand < 50) result = 0;
+            else if (rand < 70) result = 1;
+            else if (rand < 80) result = 2;
+            else if (rand < 84) result = 3;
+            else if (rand < 86) result = 5;
+            else if (rand < 88) result = 10;
+            else result = 100;
+
+            setTimeout(() => {
+                let win = 0;
+                let resultText = '';
+
+                if (result === 0) {
+                    resultText = `💀 ПРОИГРЫШ -${wheelBet}`;
+                    if (tg) {
+                        tg.sendData(JSON.stringify({
+                            game: 'wheel',
+                            action: 'lose',
+                            bet: wheelBet
+                        }));
+                    }
+                } else if (result === 1) {
+                    resultText = `🟢 ВОЗВРАТ`;
+                    userData.balance += wheelBet;
+                    if (tg) {
+                        tg.sendData(JSON.stringify({
+                            game: 'wheel',
+                            action: 'return',
+                            bet: wheelBet
+                        }));
+                    }
+                } else {
+                    win = wheelBet * result;
+                    userData.balance += win;
+                    resultText = `🎉 ВЫИГРЫШ x${result} +${win}`;
+                    if (tg) {
+                        tg.sendData(JSON.stringify({
+                            game: 'wheel',
+                            action: 'win',
+                            bet: wheelBet,
+                            win: win,
+                            multiplier: result
+                        }));
+                    }
+                }
+
+                document.getElementById('wheel-result').innerHTML = `<div class="result-text">${resultText}</div>`;
+                updateBalance();
+                document.getElementById('spin-btn').disabled = false;
+            }, 500);
+        }
+
+        // =============== ЗАПУСК ПРИ ЗАГРУЗКЕ ===============
+        createMinerField();
+        
+        // Загружаем данные при старте
+        setTimeout(() => {
+            loadUserData();
+        }, 500);
+    </script>
+</body>
+</html>
